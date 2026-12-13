@@ -70,6 +70,7 @@
         <item>Panneau latéral</item>
         <item>Dock</item>
         <item>Arc</item>
+        <item>Barre</item>
     </string-array>
     <string-array name="layout_hints">
         <item>5 tuiles par rangée, libellés en dessous</item>
@@ -81,6 +82,7 @@
         <item>liste d\'applis et grand aperçu</item>
         <item>une rangée de tuiles en bas de l\'écran</item>
         <item>tuiles en arc, la sélection en haut</item>
+        <item>barre en verre, 6 tuiles à la fois</item>
     </string-array>
     <string-array name="tile_names">
         <item>Verre</item>
@@ -114,31 +116,8 @@
         <item>Dock</item>
         <item>Noir et blanc</item>
     </string-array>
-    <string-array name="background_names">
-        <item>Affiche floutée</item>
-        <item>Rivage brumeux</item>
-        <item>Baie tranquille</item>
-        <item>Forêt dans la brume</item>
-        <item>Vallée de montagne</item>
-        <item>Dunes</item>
-        <item>Sommets de granit</item>
-        <item>Ville au crépuscule</item>
-        <item>Heure dorée</item>
-        <item>Ville en noir et blanc</item>
-        <item>Montagnes en noir et blanc</item>
-        <item>Ville au bord du fleuve la nuit</item>
-        <item>Cabriolet blanc</item>
-        <item>Séquoias en noir et blanc</item>
-        <item>Prairie de pâquerettes</item>
-        <item>Champs de tulipes</item>
-        <item>Lac de montagne</item>
-        <item>Lac étoilé</item>
-        <item>Aurore boréale</item>
-        <item>Pins à l\'aube</item>
-        <item>Mer au crépuscule</item>
-        <item>Canyon rouge</item>
-        <item>Soie dorée</item>
-    </string-array>
+    <string name="background_poster">Affiche floutée</string>
+    <string name="background_photo">Photo %1$d</string>
     <string-array name="continue_names">
         <item>Afficher</item>
         <item>Masquer</item>
@@ -149,4 +128,11 @@
         <item>Masquée</item>
     </string-array>
     <string name="not_for_layout">sans effet dans cette disposition</string>
+    <string name="row_photos">Changement de photo</string>
+    <string-array name="photo_every_names">
+        <item>Garder cette photo</item>
+        <item>Toutes les 5 minutes</item>
+        <item>Toutes les 10 minutes</item>
+        <item>Toutes les heures</item>
+    </string-array>
 </resources>

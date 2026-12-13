@@ -70,6 +70,7 @@
         <item>Pannello laterale</item>
         <item>Dock</item>
         <item>Arco</item>
+        <item>Barra</item>
     </string-array>
     <string-array name="layout_hints">
         <item>5 riquadri per riga, etichette sotto</item>
@@ -81,6 +82,7 @@
         <item>elenco delle app e grande anteprima</item>
         <item>una fila di riquadri lungo il bordo inferiore</item>
         <item>riquadri ad arco, quello scelto in alto</item>
+        <item>barra di vetro, 6 riquadri alla volta</item>
     </string-array>
     <string-array name="tile_names">
         <item>Vetro</item>
@@ -114,31 +116,8 @@
         <item>Dock</item>
         <item>Bianco e nero</item>
     </string-array>
-    <string-array name="background_names">
-        <item>Locandina sfocata</item>
-        <item>Riva nella nebbia</item>
-        <item>Baia tranquilla</item>
-        <item>Bosco nella nebbia</item>
-        <item>Valle di montagna</item>
-        <item>Dune</item>
-        <item>Cime di granito</item>
-        <item>Città al tramonto</item>
-        <item>Ora dorata</item>
-        <item>Città in bianco e nero</item>
-        <item>Montagne in bianco e nero</item>
-        <item>Città sul fiume di notte</item>
-        <item>Cabriolet bianca</item>
-        <item>Sequoie in bianco e nero</item>
-        <item>Prato di margherite</item>
-        <item>Campi di tulipani</item>
-        <item>Lago di montagna</item>
-        <item>Lago stellato</item>
-        <item>Aurora boreale</item>
-        <item>Pini all\'alba</item>
-        <item>Mare al tramonto</item>
-        <item>Canyon rosso</item>
-        <item>Seta dorata</item>
-    </string-array>
+    <string name="background_poster">Locandina sfocata</string>
+    <string name="background_photo">Foto %1$d</string>
     <string-array name="continue_names">
         <item>Mostra</item>
         <item>Nascondi</item>
@@ -149,4 +128,11 @@
         <item>Nascosto</item>
     </string-array>
     <string name="not_for_layout">non usato in questo layout</string>
+    <string name="row_photos">Cambio foto</string>
+    <string-array name="photo_every_names">
+        <item>Mantieni questa foto</item>
+        <item>Ogni 5 minuti</item>
+        <item>Ogni 10 minuti</item>
+        <item>Ogni ora</item>
+    </string-array>
 </resources>

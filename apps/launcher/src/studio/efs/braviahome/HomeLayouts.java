@@ -44,6 +44,7 @@ class HomeLayouts {
             case "sidebar": sidebar(a, host, look); break;
             case "dock": dock(a, host, look); break;
             case "arc": arc(a, host, look); break;
+            case "bar": BarLayout.build(a, host, look); break;
             default: grid(a, host, look); break;
         }
         // fokus dopiero po ulozeniu widokow, inaczej zostaje na pastylkach;
@@ -119,6 +120,7 @@ class HomeLayouts {
             } else {
                 tile.addView(logo(a, look, app, 38));
             }
+            addLive(a, tile, app);
             cell.addView(tile);
 
             // caption under the tile only when the tile shows a logo ("Name only" puts the name inside)
@@ -186,6 +188,7 @@ class HomeLayouts {
             tile.setBackground(look.tileBackground(a.dp(22), a.brandColor(app.packageName)));
             if (look.logoShown()) tile.addView(logo(a, look, app, look.fullLogo() ? 42 : 46));
             else tile.addView(nameInTile(a, look, app.label, 13));   // "Name only"
+            addLive(a, tile, app);
             cell.addView(tile);
 
             if (look.labelsShown() && look.logoShown()) cell.addView(caption(a, look, app.label, 11, true));
@@ -254,7 +257,19 @@ class HomeLayouts {
                 }
             });
             bindApp(a, name, app);
-            col.addView(name);
+            View live = personalTile(a, app.packageName);
+            if (live == null) {
+                col.addView(name);
+            } else {
+                LinearLayout line = new LinearLayout(a);
+                line.setGravity(Gravity.CENTER_VERTICAL);
+                line.setClipChildren(false);
+                FrameLayout box = new FrameLayout(a);
+                box.addView(live);
+                line.addView(name);
+                line.addView(box, new LinearLayout.LayoutParams(a.dp(96), a.dp(48)));
+                col.addView(line);
+            }
         }
         scroll.addView(col);
         host.addView(scroll);
@@ -303,6 +318,7 @@ class HomeLayouts {
             tile.setBackground(look.tileBackground(a.dp(16), a.brandColor(app.packageName)));
             if (look.logoShown()) tile.addView(logo(a, look, app, look.fullLogo() ? 30 : 46));
             else tile.addView(nameInTile(a, look, app.label, 12));   // "Name only"
+            addLive(a, tile, app);
             cell.addView(tile);
             if (look.labelsShown() && look.logoShown()) cell.addView(caption(a, look, app.label, 11, true));
 
@@ -375,6 +391,7 @@ class HomeLayouts {
             // strip logo: tile style and logo style from the Look settings
             chip.setBackground(look.tileBackground(a.dp(12), a.brandColor(app.packageName)));
             chip.addView(logo(a, look, app, look.fullLogo() ? 26 : 36));
+            addLive(a, chip, app);
             chip.setAlpha(0.75f);
             chip.setOnFocusChangeListener(new View.OnFocusChangeListener() {
                 @Override public void onFocusChange(View v, boolean hasFocus) {
@@ -769,6 +786,9 @@ class HomeLayouts {
 
     static void ring(MainActivity a, View v, boolean on, int radiusDp) {
         pop(v, on);
+        if (v instanceof ViewGroup) {   // a live tile starts or stops moving with the focus
+            for (int k = 0; k < ((ViewGroup) v).getChildCount(); k++) ((ViewGroup) v).getChildAt(k).invalidate();
+        }
         if (!on) { v.setForeground(null); return; }
         final ShineDrawable shine = new ShineDrawable(a.dp(radiusDp), a.dp(2));
         shine.setProgress(0f);
@@ -868,7 +888,7 @@ class HomeLayouts {
     }
 
     /** Wypełnia kafel: znak na środku i nazwa w lewym dolnym rogu. */
-    private static void fillTileContent(MainActivity a, FrameLayout tile, MainActivity.AppEntry app,
+    static void fillTileContent(MainActivity a, FrameLayout tile, MainActivity.AppEntry app,
                                         Look look, int logoDp, boolean withName) {
         android.graphics.drawable.Drawable banner =
                 look.fullLogo() && look.logoShown() ? a.bannerOf(app) : null;
@@ -917,6 +937,33 @@ class HomeLayouts {
             nlp.rightMargin = a.dp(14);
             nlp.bottomMargin = a.dp(8);
             tile.addView(name, nlp);
+        }
+        addLive(a, tile, app);
+    }
+
+    /**
+     * Personal builds (-ExtraSrc) may draw something live on an app's tile: a class
+     * studio.efs.braviahome.PersonalTiles with `public static View create(Context, String packageName)`
+     * returning a view or null. The normal build has no such class.
+     */
+    private static View personalTile(MainActivity a, String packageName) {
+        try {
+            return (View) Class.forName("studio.efs.braviahome.PersonalTiles")
+                    .getMethod("create", android.content.Context.class, String.class)
+                    .invoke(null, a, packageName);
+        } catch (ClassNotFoundException e) {
+            return null;
+        } catch (Exception e) {
+            android.util.Log.w("EFSHome", "PersonalTiles failed: " + e);
+            return null;
+        }
+    }
+
+    private static void addLive(MainActivity a, FrameLayout tile, MainActivity.AppEntry app) {
+        View live = personalTile(a, app.packageName);
+        if (live != null) {
+            tile.addView(live, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
     }
 

@@ -28,6 +28,7 @@ import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.TransitionDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -295,6 +296,7 @@ public class MainActivity extends Activity {
                     if (!PREF_LOOK_COMMAND.equals(key)) return;
                     look = Look.load(p);
                     renderHome();
+                    schedulePhotos();
                 }
             };
 
@@ -333,8 +335,8 @@ public class MainActivity extends Activity {
             switch (event.getKeyCode()) {
                 case KeyEvent.KEYCODE_DPAD_LEFT: moveApp(-1); return true;
                 case KeyEvent.KEYCODE_DPAD_RIGHT: moveApp(1); return true;
-                case KeyEvent.KEYCODE_DPAD_UP:
-                case KeyEvent.KEYCODE_DPAD_DOWN: return true;
+                case KeyEvent.KEYCODE_DPAD_UP: if ("bar".equals(look.layout)) moveApp(-BarLayout.COLUMNS); return true;
+                case KeyEvent.KEYCODE_DPAD_DOWN: if ("bar".equals(look.layout)) moveApp(BarLayout.COLUMNS); return true;
                 case KeyEvent.KEYCODE_BACK:
                 case KeyEvent.KEYCODE_DPAD_CENTER:
                 case KeyEvent.KEYCODE_ENTER: exitMove(); return true;
@@ -509,11 +511,13 @@ public class MainActivity extends Activity {
             }
         }, null).start();
         restartIdleTimer();
+        schedulePhotos();
     }
 
     @Override protected void onPause() {
         if (drift != null) drift.cancel();   // no animation while another app is in front
         handler.removeCallbacks(startSaver);
+        handler.removeCallbacks(nextPhoto);
         if (saver != null) saver.stop();
         exitMove();
         super.onPause();
@@ -603,6 +607,9 @@ public class MainActivity extends Activity {
             }
             e.rawIcon = e.icon;
             e.icon = roundedIcon(e.icon);
+            if (CleanerIcon.PACKAGE.equals(e.packageName)) {
+                e.icon = e.rawIcon = CleanerIcon.draw(getResources());   // two arrows instead of the bin
+            }
             apps.add(e);
         }
 
@@ -694,7 +701,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void saveOrder() {
+    void saveOrder() {
         StringBuilder sb = new StringBuilder();
         for (AppEntry e : orderedApps) {
             if (sb.length() > 0) sb.append(',');
@@ -704,6 +711,7 @@ public class MainActivity extends Activity {
     }
 
     Drawable bannerOf(AppEntry app) {
+        if (CleanerIcon.PACKAGE.equals(app.packageName)) return null;   // "Full-size icon" keeps our arrows
         if (bannerCache.containsKey(app.packageName)) return bannerCache.get(app.packageName);
         Drawable banner = null;
         try {
@@ -902,9 +910,13 @@ public class MainActivity extends Activity {
         for (int i = 0; i < orderedApps.size(); i++) {
             if (orderedApps.get(i).packageName.equals(movingPkg)) { from = i; break; }
         }
-        int to = from + delta;
-        if (from < 0 || to < 0 || to >= orderedApps.size()) return;
-        Collections.swap(orderedApps, from, to);
+        int to = from + delta, n = orderedApps.size();
+        if (from >= 0 && "bar".equals(look.layout)) {
+            // one place goes round the ends, a whole bar stops at them
+            to = Math.abs(delta) == 1 ? (to + n) % n : Math.max(0, Math.min(n - 1, to));
+        }
+        if (from < 0 || to < 0 || to >= n || to == from) return;
+        orderedApps.add(to, orderedApps.remove(from));
         saveOrder();
         pendingFocusPkg = movingPkg;
         if (arrowLeft != null) { arrowLeft.setVisibility(View.GONE); arrowRight.setVisibility(View.GONE); }
@@ -1088,21 +1100,73 @@ public class MainActivity extends Activity {
     // ---------- układ ekranu głównego ----------
 
     /** Buduje ekran „Dla Ciebie" według wybranego układu i wyglądu. */
+    // ---------- changing photos ----------
+
+    private final Runnable nextPhoto = new Runnable() {
+        @Override public void run() {
+            // photos are BACKGROUNDS without the first entry, the blurred poster
+            int count = Look.BACKGROUNDS.length - 1;
+            look.background = Look.BACKGROUNDS[1 + indexOf(Look.BACKGROUNDS, look.background) % count];
+            photoChosen();
+        }
+    };
+
+    /** A photo or the interval was just chosen (or the timer moved on): the full interval starts again. */
+    private void photoChosen() {
+        look.save(prefs);
+        prefs.edit().putLong("photo_since", System.currentTimeMillis()).apply();
+        applyBackground();
+        schedulePhotos();
+    }
+
+    private void schedulePhotos() {
+        handler.removeCallbacks(nextPhoto);
+        if ("off".equals(look.photoEvery) || "poster".equals(look.background)) return;
+        long every = Long.parseLong(look.photoEvery) * 60000L;
+        long left = prefs.getLong("photo_since", 0) + every - System.currentTimeMillis();
+        handler.postDelayed(nextPhoto, Math.max(0, Math.min(left, every)));
+    }
+
+    private String shownPhoto;   // the photo on screen or being decoded, null for a poster
+
     /** Tło: albo nasz rozmyty plakat (dynamiczny), albo wybrane zdjęcie z assets. */
     void applyBackground() {
         if ("poster".equals(look.background)) {
+            shownPhoto = null;
             if (!orderedApps.isEmpty()) updateBackdrop(orderedApps.get(0));
             return;
         }
-        try {
-            android.content.res.AssetManager assets = getAssets();
-            java.io.InputStream in = assets.open(look.background + ".jpg");
-            Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(in);
-            in.close();
-            if (bitmap != null) backdrop.setImageBitmap(bitmap);
-        } catch (Exception e) {
-            android.util.Log.e("EFSHome", "brak tla " + look.background, e);
-        }
+        final String want = look.background;
+        if (want.equals(shownPhoto)) return;
+        shownPhoto = want;
+        new Thread(new Runnable() {   // decoding a full-screen photo on the UI thread stutters the remote
+            @Override public void run() {
+                Bitmap decoded = null;
+                try (java.io.InputStream in = getAssets().open(want + ".jpg")) {
+                    decoded = android.graphics.BitmapFactory.decodeStream(in);
+                } catch (Exception e) {
+                    android.util.Log.e("EFSHome", "brak tla " + want, e);
+                }
+                final Bitmap bitmap = decoded;
+                handler.post(new Runnable() {
+                    @Override public void run() {
+                        if (bitmap != null && want.equals(shownPhoto) && !isDestroyed()) crossFade(bitmap);
+                    }
+                });
+            }
+        }).start();
+    }
+
+    /** TransitionDrawable draws frame by frame, so it fades even with system animations turned off. */
+    private void crossFade(Bitmap next) {
+        Drawable old = backdrop.getDrawable();
+        if (old instanceof TransitionDrawable) old = ((TransitionDrawable) old).getDrawable(1);
+        Drawable fresh = new BitmapDrawable(getResources(), next);
+        if (old == null) { backdrop.setImageDrawable(fresh); return; }
+        TransitionDrawable fade = new TransitionDrawable(new Drawable[]{old, fresh});
+        fade.setCrossFadeEnabled(true);
+        backdrop.setImageDrawable(fade);
+        fade.startTransition(600);
     }
 
     void renderHome() {
@@ -1421,8 +1485,7 @@ public class MainActivity extends Activity {
                         new Panel.OnPick() {
                             @Override public void picked(int which) {
                                 look.background = Look.BACKGROUNDS[which];
-                                look.save(prefs);
-                                applyBackground();
+                                photoChosen();
                             }
                         });
             }
@@ -1432,8 +1495,19 @@ public class MainActivity extends Activity {
                 int at = indexOf(Look.BACKGROUNDS, look.background);
                 at = (at + direction + Look.BACKGROUNDS.length) % Look.BACKGROUNDS.length;
                 look.background = Look.BACKGROUNDS[at];
-                look.save(prefs);
-                applyBackground();
+                photoChosen();
+            }
+        });
+
+        panel.add(new Panel.Item() {
+            @Override String label() { return getString(R.string.row_photos); }
+            @Override String value() { return Look.nameOf(Look.PHOTOS, Look.PHOTOS_NAMES, look.photoEvery); }
+            @Override void left() { step(-1); }
+            @Override void right() { step(1); }
+            private void step(int direction) {
+                int at = indexOf(Look.PHOTOS, look.photoEvery);
+                look.photoEvery = Look.PHOTOS[(at + direction + Look.PHOTOS.length) % Look.PHOTOS.length];
+                photoChosen();
             }
         });
 

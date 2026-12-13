@@ -59,7 +59,7 @@ g) Telemetry: tools/telemetry.ps1, then tell me what to switch off by hand in th
 h) Extras, only if an apk/ folder with APK files exists in this repository folder (the downloaded bundle; if it does not
    exist, skip this step without mentioning it). Install each one the same way as the launcher
    (tell me what you will install, wait for my approval, adb install -r, then check it starts):
-   - Pogoda-TV-*.apk (package com.efsstudio.pogoda.tv) - the weather app that the launcher's blue button opens.
+   - Pogoda-TV-*.apk (package com.efsstudio.pogoda.tv) - the weather app.
    - Cleaner-TV-*.apk (package studio.efs.clean) - one-button cleaner. It needs, once, the grants
      adb shell pm grant studio.efs.clean android.permission.WRITE_SECURE_SETTINGS,
      ... android.permission.DUMP, ... android.permission.PACKAGE_USAGE_STATS and

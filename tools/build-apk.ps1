@@ -88,6 +88,8 @@ Write-Host "== aapt2 compile + link =="
 if ($LASTEXITCODE -ne 0) { throw "aapt2 compile failed" }
 $manifest = "$root\AndroidManifest.xml"
 $assets = @(); if (Test-Path "$root\assets") { $assets = @("-A", "$root\assets") }
+# assets beside the -ExtraSrc folder go into that build too
+if ($ExtraSrc) { $more = Join-Path (Split-Path (Resolve-Path $ExtraSrc).Path) "assets"; if (Test-Path $more) { $assets += @("-A", $more) } }
 if ($RenamePackage) { $assets += @("--rename-manifest-package", $RenamePackage) }
 if ($WithWatchdog) {
   # watchdog strings only (its launcher icon must not replace the launcher's), R for its package,

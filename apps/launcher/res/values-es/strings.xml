@@ -70,6 +70,7 @@
         <item>Panel lateral</item>
         <item>Dock</item>
         <item>Arco</item>
+        <item>Barra</item>
     </string-array>
     <string-array name="layout_hints">
         <item>5 mosaicos por fila, etiquetas debajo</item>
@@ -81,6 +82,7 @@
         <item>lista de aplicaciones y vista previa grande</item>
         <item>una fila de mosaicos en el borde inferior</item>
         <item>mosaicos en arco, el elegido arriba</item>
+        <item>barra de cristal, 6 mosaicos a la vez</item>
     </string-array>
     <string-array name="tile_names">
         <item>Cristal</item>
@@ -114,31 +116,8 @@
         <item>Dock</item>
         <item>Blanco y negro</item>
     </string-array>
-    <string-array name="background_names">
-        <item>Póster desenfocado</item>
-        <item>Orilla con niebla</item>
-        <item>Bahía tranquila</item>
-        <item>Bosque en la niebla</item>
-        <item>Valle de montaña</item>
-        <item>Dunas</item>
-        <item>Cumbres de granito</item>
-        <item>Ciudad al anochecer</item>
-        <item>Hora dorada</item>
-        <item>Ciudad en blanco y negro</item>
-        <item>Montañas en blanco y negro</item>
-        <item>Ciudad junto al río de noche</item>
-        <item>Descapotable blanco</item>
-        <item>Secuoyas en blanco y negro</item>
-        <item>Prado de margaritas</item>
-        <item>Campos de tulipanes</item>
-        <item>Lago de montaña</item>
-        <item>Lago estrellado</item>
-        <item>Aurora boreal</item>
-        <item>Pinos al amanecer</item>
-        <item>Mar al anochecer</item>
-        <item>Cañón rojo</item>
-        <item>Seda dorada</item>
-    </string-array>
+    <string name="background_poster">Póster desenfocado</string>
+    <string name="background_photo">Foto %1$d</string>
     <string-array name="continue_names">
         <item>Mostrar</item>
         <item>Ocultar</item>
@@ -149,4 +128,11 @@
         <item>Oculto</item>
     </string-array>
     <string name="not_for_layout">no se usa en este diseño</string>
+    <string name="row_photos">Cambio de fotos</string>
+    <string-array name="photo_every_names">
+        <item>Mantener esta foto</item>
+        <item>Cada 5 minutos</item>
+        <item>Cada 10 minutos</item>
+        <item>Cada hora</item>
+    </string-array>
 </resources>

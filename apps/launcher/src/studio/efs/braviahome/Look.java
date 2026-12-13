@@ -18,7 +18,7 @@ class Look {
 
     // Ids are stored in preferences; the visible names come from res/values*/strings.xml
     // (English by default, translated per system language) — see loadNames().
-    static final String[] LAYOUTS = {"grid", "icons", "minimal", "logos", "spotlight", "mosaic", "sidebar", "dock", "arc"};
+    static final String[] LAYOUTS = {"grid", "icons", "minimal", "logos", "spotlight", "mosaic", "sidebar", "dock", "arc", "bar"};
     static String[] LAYOUT_NAMES;
     /** Short description under the layout name in the pick list. */
     static String[] LAYOUT_HINTS;
@@ -47,9 +47,12 @@ class Look {
         LOGOS_NAMES = r.getStringArray(R.array.logo_names);
         FONTS_NAMES = r.getStringArray(R.array.font_names);
         PRESET_NAMES = r.getStringArray(R.array.preset_names);
-        BACKGROUND_NAMES = r.getStringArray(R.array.background_names);
+        BACKGROUND_NAMES = new String[BACKGROUNDS.length];
+        BACKGROUND_NAMES[0] = r.getString(R.string.background_poster);
+        for (int i = 1; i < BACKGROUNDS.length; i++) BACKGROUND_NAMES[i] = r.getString(R.string.background_photo, i);
         CONTINUE_NAMES = r.getStringArray(R.array.continue_names);
         CLOCKS_NAMES = r.getStringArray(R.array.clock_names);
+        PHOTOS_NAMES = r.getStringArray(R.array.photo_every_names);
     }
 
     static final String[][] PRESETS = {
@@ -60,7 +63,7 @@ class Look {
             {"mosaic", "brand", "both", "color", "modern", "show", "bg_07", "off"},
             {"sidebar", "glass", "both", "color", "modern", "show", "bg_02", "off"},
             {"dock", "brand", "both", "color", "modern", "show", "bg_05", "off"},
-            {"grid", "dark", "both", "line", "modern", "show", "bg_09", "off"},
+            {"grid", "dark", "both", "line", "modern", "show", "bg_04", "off"},
     };
 
     /**
@@ -97,9 +100,24 @@ class Look {
         background = p[6];
         continueRow = p[7];
     }
-    static final String[] BACKGROUNDS = {"poster", "bg_01", "bg_02", "bg_03", "bg_04", "bg_05",
-            "bg_06", "bg_07", "bg_08", "bg_09", "bg_10", "bg_11", "bg_12", "bg_13", "bg_14", "bg_15", "bg_16",
-            "bg_17", "bg_18", "bg_19", "bg_20", "bg_21", "bg_22"};
+    static final String[] BACKGROUNDS = backgrounds(32 + personalPhotos());   // the blurred poster + assets/bg_01..
+
+    /** Photos a personal build adds after the public ones (class PersonalPhotos in -ExtraSrc, files in the assets folder beside it). */
+    private static int personalPhotos() {
+        try {
+            return Class.forName("studio.efs.braviahome.PersonalPhotos").getDeclaredField("COUNT").getInt(null);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private static String[] backgrounds(int photos) {
+        String[] a = new String[photos + 1];
+        a[0] = "poster";
+        for (int i = 1; i <= photos; i++) a[i] = String.format(java.util.Locale.ROOT, "bg_%02d", i);
+        return a;
+    }
+
     static String[] BACKGROUND_NAMES;
 
     static final String[] CONTINUE = {"on", "off"};
@@ -117,6 +135,11 @@ class Look {
     String background = "bg_01";
     String continueRow = "on";
 
+    /** How often the background photo changes: "off" or a number of minutes. */
+    static final String[] PHOTOS = {"off", "5", "10", "60"};
+    static String[] PHOTOS_NAMES;
+    String photoEvery = "off";
+
     static Look load(SharedPreferences p) {
         Look l = new Look();
         l.layout = pick(p.getString("layout", l.layout), LAYOUTS, l.layout);
@@ -127,6 +150,7 @@ class Look {
         l.clock = pick(p.getString("clock", l.clock), CLOCKS, l.clock);
         l.background = pick(p.getString("background", l.background), BACKGROUNDS, l.background);
         l.continueRow = pick(p.getString("continueRow", l.continueRow), CONTINUE, l.continueRow);
+        l.photoEvery = pick(p.getString("photoEvery", l.photoEvery), PHOTOS, l.photoEvery);
         return l;
     }
 
@@ -150,6 +174,7 @@ class Look {
         if ((v = known(intent, "font", FONTS)) != null) { font = v; changed = true; }
         if ((v = known(intent, "clock", CLOCKS)) != null) { clock = v; changed = true; }
         if ((v = known(intent, "continue", CONTINUE)) != null) { continueRow = v; changed = true; }
+        if ((v = known(intent, "photos", PHOTOS)) != null) { photoEvery = v; changed = true; }
         return changed;
     }
 
@@ -171,6 +196,7 @@ class Look {
                 .putString("clock", clock)
                 .putString("background", background)
                 .putString("continueRow", continueRow)
+                .putString("photoEvery", photoEvery)
                 .apply();
     }
 

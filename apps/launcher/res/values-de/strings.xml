@@ -70,6 +70,7 @@
         <item>Seitenleiste</item>
         <item>Dock</item>
         <item>Bogen</item>
+        <item>Leiste</item>
     </string-array>
     <string-array name="layout_hints">
         <item>5 Kacheln pro Reihe, Beschriftung darunter</item>
@@ -81,6 +82,7 @@
         <item>App-Liste und große Vorschau</item>
         <item>eine Kachelreihe am unteren Rand</item>
         <item>Kacheln im Bogen, die gewählte oben</item>
+        <item>Glasleiste, 6 Kacheln zugleich</item>
     </string-array>
     <string-array name="tile_names">
         <item>Glas</item>
@@ -114,31 +116,8 @@
         <item>Dock</item>
         <item>Schwarzweiß</item>
     </string-array>
-    <string-array name="background_names">
-        <item>Unscharfes Poster</item>
-        <item>Nebliges Ufer</item>
-        <item>Stille Bucht</item>
-        <item>Wald im Nebel</item>
-        <item>Bergtal</item>
-        <item>Dünen</item>
-        <item>Granitgipfel</item>
-        <item>Stadt in der Dämmerung</item>
-        <item>Goldene Stunde</item>
-        <item>Stadt in Schwarzweiß</item>
-        <item>Berge in Schwarzweiß</item>
-        <item>Stadt am Fluss bei Nacht</item>
-        <item>Weißes Cabrio</item>
-        <item>Mammutbäume in Schwarzweiß</item>
-        <item>Gänseblümchenwiese</item>
-        <item>Tulpenfelder</item>
-        <item>Bergsee</item>
-        <item>Sternensee</item>
-        <item>Polarlicht</item>
-        <item>Kiefern im Morgenlicht</item>
-        <item>Meer in der Dämmerung</item>
-        <item>Roter Canyon</item>
-        <item>Goldene Seide</item>
-    </string-array>
+    <string name="background_poster">Unscharfes Poster</string>
+    <string name="background_photo">Foto %1$d</string>
     <string-array name="continue_names">
         <item>Anzeigen</item>
         <item>Ausblenden</item>
@@ -149,4 +128,11 @@
         <item>Ausgeblendet</item>
     </string-array>
     <string name="not_for_layout">in diesem Layout nicht verwendet</string>
+    <string name="row_photos">Fotowechsel</string>
+    <string-array name="photo_every_names">
+        <item>Anhalten</item>
+        <item>Alle 5 Minuten</item>
+        <item>Alle 10 Minuten</item>
+        <item>Jede Stunde</item>
+    </string-array>
 </resources>

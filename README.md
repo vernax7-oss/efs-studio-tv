@@ -10,7 +10,7 @@
 
 | Part | What it does |
 |---|---|
-| **Launcher** (`apps/launcher`) | A new home screen instead of the stock one: 9 layouts, backgrounds, tile styles, a "Continue watching" row. No ads, no sponsored rows. |
+| **Launcher** (`apps/launcher`) | A new home screen instead of the stock one: 10 layouts, backgrounds, tile styles, a "Continue watching" row. No ads, no sponsored rows. |
 | **Optimization** (`tools/optimize.ps1`) | Disables unneeded Sony packages: hotel mode, store demos, promotions, on-screen help. More free memory, fewer background processes. |
 | **Telemetry** (`tools/telemetry.ps1`) | Disables Google and Sony crash/bug reporting and usage/viewing data collection. Keeps only what the Play Store needs. |
 | **Wi-Fi watchdog** (`apps/wifi-watchdog`, *optional*) | For TVs that show "Connected, no internet" after waking up from standby. A separate app — install it only if you have that problem. See [docs/WIFI-WATCHDOG.md](docs/WIFI-WATCHDOG.md). |
@@ -90,15 +90,15 @@ and withdraw Sony's data collection consents in its privacy policy.
 
 ## The launcher at a glance
 
-- **9 layouts:** Grid, Icons, Minimal, Logos, Spotlight, Mosaic, Side panel, Dock, Arc (a carousel along an arc with smooth animation).
-- **Look:** 23 backgrounds (22 photos + a blurred poster), tiles Glass/Frost/Dark/Clear/App color,
+- **10 layouts:** Grid, Icons, Minimal, Logos, Spotlight, Mosaic, Side panel, Dock, Arc (a carousel along an arc with smooth animation), Bar (one glass bar with six tiles). Background photos can change by themselves every 5, 10 or 60 minutes.
+- **Look:** 33 backgrounds (32 photos + a blurred poster), tiles Glass/Frost/Dark/Clear/App color,
   logos in color, as an outline or filling the whole tile, 4 fonts, clock large/small/hidden, ready-made presets.
 - **Continue watching** from the system's Watch Next data, for apps that provide it.
 - **Remote:** the MENU button (or the "Look" pill at the top) opens the panel. ↑↓ select, ←→ change, OK list, BACK exit.
 - **Languages:** English, Polish, German, French, Spanish, Italian. Android picks the TV's system language
   automatically (Settings → Device Preferences → Language) — there is nothing to set. Any other language shows English.
   Adding a language is one file — see [CONTRIBUTING.md](CONTRIBUTING.md#add-a-language).
-- No Google Play Services, no AndroidX, no Gradle — the APK is about 11 MB, mostly backgrounds.
+- No Google Play Services, no AndroidX, no Gradle — the APK is about 22 MB, mostly backgrounds.
 
 Layouts and options in detail: [docs/LAYOUTS.md](docs/LAYOUTS.md).
 

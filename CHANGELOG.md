@@ -2,6 +2,15 @@
 
 © EFS Studio
 
+## 1.2.0
+
+**Launcher**
+- New layout **Bar**: one glass bar with six tiles over a full-screen photo, round scrolling, jumps by six, reorder with a 2 s hold.
+- The EFS Cleaner TV tile has the launcher's own icon: two arrows in a circle with "Cleaner" under them, on a transparent background.
+- New panel row "Change photos": every 5, 10 or 60 minutes, or keep the chosen one (the default).
+- All background photos replaced with 32 new ones by EFS Studio (upscaled with SeedVR2), also used by the screensaver. Background names are now numbers.
+- Backgrounds are decoded off the UI thread and cross-fade.
+
 ## 1.1.2
 
 **Launcher**

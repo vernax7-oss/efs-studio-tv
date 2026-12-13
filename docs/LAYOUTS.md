@@ -2,7 +2,7 @@
 
 © EFS Studio
 
-Nine home screen layouts. Each one builds the whole screen on its own (tiles, labels, placement)
+Ten home screen layouts. Each one builds the whole screen on its own (tiles, labels, placement)
 in `HomeLayouts.java`, using the same app data and the same look options from `Look.java`.
 The interface follows the TV's system language (English, Polish, German, French, Spanish, Italian;
 English for any other language). Names below are the English ones.
@@ -27,14 +27,16 @@ English for any other language). Names below are the English ones.
 | 7 | **Side panel** (`sidebar`) | app list on the left, large preview on the right |
 | 8 | **Dock** (`dock`) | a row of tiles along the bottom edge, big clock in the middle |
 | 9 | **Arc** (`arc`) | a carousel along an arc, selected app on top, "Continue watching" tile below; smooth animation |
+| 10 | **Bar** (`bar`) | the photo fills the screen, one glass bar with six tiles at the bottom; left/right go round, up/down jump by six; the focused name sits above the bar |
 
 ## Look options (panel)
 
 | Row | Values |
 |---|---|
 | Preset | ready-made combinations of layout, tiles, labels, font, clock and background |
-| Layout | the 9 layouts above |
-| Background | blurred poster of the selected app + 22 photos, with a thumbnail |
+| Layout | the 10 layouts above |
+| Change photos | keep the chosen photo, or move to the next one every 5, 10 or 60 minutes (`--es photos off|5|10|60` over ADB) |
+| Background | blurred poster of the selected app + 32 photos, with a thumbnail |
 | Tiles | Glass · Frost · Dark · Clear · App color |
 | Labels | Logo and name · Logo only · Name only |
 | Logo style | App color · Outline (white line drawing) · Full tile (app banner) |
@@ -89,5 +91,7 @@ The order is saved on the TV; apps you install later are added at the end.
   `studio.efs.braviahome.PersonalKeys` with `public static boolean onKey(MainActivity a, int keyCode)` (return true when you
   handled the key) and build with `.\apps\launcher\build.ps1 -ExtraSrc <folder with your .java>`. Handy helpers on
   `MainActivity`: `openPackage("com.example.app")` and `nextLayout()`. Example: red = `KeyEvent.KEYCODE_PROG_RED`.
+- Your own live tile in every layout: in the same folder add `studio.efs.braviahome.PersonalTiles` with
+  `public static View create(Context c, String packageName)` returning a view to draw over that app's tile, or null.
 - After 3 minutes without a button press the screensaver starts: the photos fade into each other and drift slowly,
   with a small clock that hops between corners. Any button wakes the launcher (that press does nothing else).

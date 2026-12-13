@@ -70,6 +70,7 @@
         <item>Panel boczny</item>
         <item>Dok</item>
         <item>Łuk</item>
+        <item>Pasek</item>
     </string-array>
     <string-array name="layout_hints">
         <item>5 kafli w rzędzie, podpisy pod kaflami</item>
@@ -81,6 +82,7 @@
         <item>lista aplikacji i duży podgląd</item>
         <item>rząd kafli przy dolnej krawędzi</item>
         <item>kafle po łuku, wybrany na górze</item>
+        <item>szklany pasek, 6 kafli naraz</item>
     </string-array>
     <string-array name="tile_names">
         <item>Szkło</item>
@@ -114,31 +116,8 @@
         <item>Dok</item>
         <item>Czarno-białe</item>
     </string-array>
-    <string-array name="background_names">
-        <item>Rozmyty plakat</item>
-        <item>Mglisty brzeg</item>
-        <item>Cicha zatoka</item>
-        <item>Las we mgle</item>
-        <item>Dolina górska</item>
-        <item>Wydmy</item>
-        <item>Granitowe szczyty</item>
-        <item>Miasto o zmierzchu</item>
-        <item>Złota godzina</item>
-        <item>Czarno-białe miasto</item>
-        <item>Czarno-białe góry</item>
-        <item>Miasto nocą nad rzeką</item>
-        <item>Biały kabriolet</item>
-        <item>Czarno-białe sekwoje</item>
-        <item>Łąka stokrotek</item>
-        <item>Tulipanowe pola</item>
-        <item>Górskie jezioro</item>
-        <item>Gwiaździste jezioro</item>
-        <item>Zorza polarna</item>
-        <item>Sosny o świcie</item>
-        <item>Morze o zmierzchu</item>
-        <item>Czerwony kanion</item>
-        <item>Złoty jedwab</item>
-    </string-array>
+    <string name="background_poster">Rozmyty plakat</string>
+    <string name="background_photo">Zdjęcie %1$d</string>
     <string-array name="continue_names">
         <item>Pokazuj</item>
         <item>Ukryj</item>
@@ -149,4 +128,11 @@
         <item>Ukryty</item>
     </string-array>
     <string name="not_for_layout">nie dotyczy tego układu</string>
+    <string name="row_photos">Zmiana zdjęć</string>
+    <string-array name="photo_every_names">
+        <item>Zatrzymaj</item>
+        <item>Co 5 minut</item>
+        <item>Co 10 minut</item>
+        <item>Co godzinę</item>
+    </string-array>
 </resources>

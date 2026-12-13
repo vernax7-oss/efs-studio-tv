@@ -78,6 +78,7 @@
         <item>Side panel</item>
         <item>Dock</item>
         <item>Arc</item>
+        <item>Bar</item>
     </string-array>
     <string-array name="layout_hints">
         <item>5 tiles per row, labels under the tiles</item>
@@ -89,6 +90,7 @@
         <item>app list and a large preview</item>
         <item>a row of tiles along the bottom edge</item>
         <item>tiles along an arc, the selected one on top</item>
+        <item>one glass bar, 6 tiles at a time</item>
     </string-array>
     <string-array name="tile_names">
         <item>Glass</item>
@@ -122,31 +124,8 @@
         <item>Dock</item>
         <item>Black and white</item>
     </string-array>
-    <string-array name="background_names">
-        <item>Blurred poster</item>
-        <item>Misty shore</item>
-        <item>Quiet bay</item>
-        <item>Forest in the mist</item>
-        <item>Mountain valley</item>
-        <item>Dunes</item>
-        <item>Granite peaks</item>
-        <item>City at dusk</item>
-        <item>Golden hour</item>
-        <item>Black and white city</item>
-        <item>Black and white mountains</item>
-        <item>City by the river at night</item>
-        <item>White convertible</item>
-        <item>Black and white sequoias</item>
-        <item>Daisy meadow</item>
-        <item>Tulip fields</item>
-        <item>Mountain lake</item>
-        <item>Starry lake</item>
-        <item>Aurora</item>
-        <item>Pines at dawn</item>
-        <item>Sea at dusk</item>
-        <item>Red canyon</item>
-        <item>Golden silk</item>
-    </string-array>
+    <string name="background_poster">Blurred poster</string>
+    <string name="background_photo">Photo %1$d</string>
     <string-array name="continue_names">
         <item>Show</item>
         <item>Hide</item>
@@ -157,4 +136,11 @@
         <item>Hidden</item>
     </string-array>
     <string name="not_for_layout">not used in this layout</string>
+    <string name="row_photos">Change photos</string>
+    <string-array name="photo_every_names">
+        <item>Keep this photo</item>
+        <item>Every 5 minutes</item>
+        <item>Every 10 minutes</item>
+        <item>Every hour</item>
+    </string-array>
 </resources>
